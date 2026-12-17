@@ -1,0 +1,4 @@
+# Only needed to (re)generate art/cards. Displaying the shipped deck in
+# Home Assistant needs none of this.
+Pillow>=10
+numpy>=1.26

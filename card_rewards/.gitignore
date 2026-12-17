@@ -1,0 +1,5 @@
+# Local runtime state — never commit personal collections/accounts
+collection.json
+generated_art_v2/
+deck/rendered/
+__pycache__/

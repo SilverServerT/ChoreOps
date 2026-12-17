@@ -1,0 +1,46 @@
+# ── TEMPLATE — do not paste blindly ──────────────────────────────────────────
+# This is the starting point an MCP-capable AI (see ../AI_INSTALL_PROMPT.md)
+# adapts to YOUR Home Assistant: it must first discover your real ChoreOps
+# entity ids (points sensors per user, chore sensors/buttons) and replace
+# every <<PLACEHOLDER>>. Personal hostnames/IPs/tokens never belong in git.
+#
+# Prerequisite (step 1 of the AI prompt): copy the deck next to your HA
+# config so cards are served at /local/cards/<id>.webp :
+#     cp -r card_rewards/deck/images  <ha-config>/www/cards
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 1) Helpers: latest awarded card, shown on the dashboard.
+input_text:
+  card_latest_title:
+    name: Card Latest Title
+    initial: "No card yet — finish a chore!"
+  card_latest_image:
+    name: Card Latest Image
+    initial: "/local/cards/card-pack-back.webp"
+  card_latest_flavor:
+    name: Card Latest Flavor
+    initial: ""
+  card_collection_summary:
+    name: Card Collection Summary
+    initial: "0 cards"
+
+input_number:
+  card_points_for_roll:
+    name: Card Points For Roll
+    min: 0
+    max: 1000
+    step: 1
+    mode: box
+
+# 2) Optional: run the standalone award engine on the HA host so the
+#    collection persists in collection.json (outside .storage).
+#    Un-comment only if Python3 is available where HA runs; otherwise use
+#    the pure-YAML automation in automations.yaml.example instead.
+# shell_command:
+#   award_card: "python3 /config/card_rewards/award.py --state /config/card_rewards/collection.json award --user '{{ user }}' --chore '{{ chore }}' --points {{ points }}"
+
+# 3) Script the AI generates from automations.yaml.example goes in
+#    automations.yaml / scripts.yaml of the target instance. The trigger
+#    that works everywhere: a ChoreOps user's points sensor increasing
+#    (that happens on chore approval). Replace <<POINTS_SENSOR_ALICE>>
+#    etc. with the discovered entity ids — never guess them.

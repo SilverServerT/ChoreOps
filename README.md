@@ -150,6 +150,15 @@ Prefer the guided steps? See the full [Wiki installation guide](https://github.c
 4. Search for **ChoreOps**, install it, then restart Home Assistant.
 5. Open **Settings → Devices & Services → Add Integration**, then configure **ChoreOps**.
 
+#### 🃏 Card Rewards (this fork)
+
+This fork adds an optional collectible-card reward system: finish a chore,
+earn one of 400 cards (★ common → ★★★★★ legendary) on your dashboard.
+See [`card_rewards/README.md`](card_rewards/README.md) — or copy the prompt
+in [`card_rewards/AI_INSTALL_PROMPT.md`](card_rewards/AI_INSTALL_PROMPT.md)
+into an MCP-connected AI to have it finish the setup on your instance.
+Upstream integration code under `custom_components/choreops/` is unchanged.
+
 ---
 
 ### Community and contribution

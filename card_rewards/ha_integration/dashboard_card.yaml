@@ -1,0 +1,31 @@
+# ── Lovelace snippet — add to a dashboard view (core cards only) ────────────
+# Prerequisite: deck images copied to <ha-config>/www/cards/ and the
+# input_text helpers from configuration.yaml.example created.
+# Paste under a view, then (optionally) grid it next to the ChoreOps cards.
+
+- type: vertical-stack
+  cards:
+    - type: markdown
+      title: 🃏 Latest reward card
+      content: >
+        **{{ states('input_text.card_latest_title') }}**
+
+        ![]({{ states('input_text.card_latest_image') }})
+
+        *{{ states('input_text.card_latest_flavor') }}*
+
+        {{ states('input_text.card_collection_summary') }}
+    - type: horizontal-stack
+      cards:
+        - type: entity
+          entity: input_text.card_latest_title
+          name: Latest card
+        - type: entity
+          entity: input_text.card_collection_summary
+          name: Collection
+
+# Full collection view: create a "Cards" view with one markdown card per
+# rarity filtered from deck/deck.json, e.g. all `rare` cards as
+#   ![title](/local/cards/123.webp)
+# The AI install prompt (../AI_INSTALL_PROMPT.md step 6) generates this
+# per-instance from deck.json so it matches the images actually copied.

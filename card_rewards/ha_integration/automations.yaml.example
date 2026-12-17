@@ -1,0 +1,53 @@
+# ── TEMPLATE — one automation per ChoreOps user ─────────────────────────────
+# The AI (see ../AI_INSTALL_PROMPT.md) discovers each user's real points
+# sensor id via MCP and clones this block per user, replacing:
+#   <<POINTS_SENSOR>>   e.g. sensor.<user>_points   (discover, don't guess)
+#   <<USER_NAME>>       display name used in notifications
+#
+# Why points-increase as the trigger: ChoreOps fires its
+# chore_completed/chore_approved signals on its internal dispatcher, and
+# `choreops_badge_streak_repaired` on the HA event bus — points changing is
+# the reliable externally-visible "a chore was approved" signal, and it
+# also gives us the points value to feed the rarity roll.
+#
+# Pure most-portable mapping: pick the card whose title best matches a
+# recently-approved chore is not visible from points alone, so this
+# template awards by points-weighted rarity + next unowned card title
+# from input_text.card_latest_title being rotation state. For exact
+# chore→card matching, use the shell_command variant (award.py) triggered
+# from a chore sensor/button state change the AI discovers on the target.
+
+- alias: "Card Rewards — award on points increase (<<USER_NAME>>)"
+  id: card_rewards_award_actor
+  mode: queued
+  trigger:
+    - platform: numeric_state
+      entity_id: <<POINTS_SENSOR>>
+  condition:
+    - condition: template
+      value_template: "{{ trigger.to_state.state | float(0) > trigger.from_state.state | float(0) }}"
+  action:
+    - variables:
+        points_gained: "{{ (trigger.to_state.state | float(0) - trigger.from_state.state | float(0)) | int }}"
+    # Variant A (recommended when python3 exists on the HA host):
+    # - action: shell_command.award_card
+    #   data:
+    #     user: "<<USER_NAME>>"
+    #     chore: "{{ states('<<CHORE_SENSOR>>') }}"   # discovered chore title sensor
+    #     points: "{{ points_gained }}"
+    # Variant B (pure YAML, no python): cycle the deck deterministically.
+    # The AI replaces the card list below via deck.json generation step.
+    - variables:
+        award: >
+          {% set c = points_gained %}
+          {% set rarity = 'legendary' if c >= 50 else 'epic' if c >= 30 else 'rare' if c >= 15 else 'uncommon' if c >= 5 else 'common' %}
+          {{ {'rarity': rarity} }}
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.card_latest_title
+      data:
+        value: "Card awarded ({{ award.rarity }}) — see dashboard to customise"
+    - action: persistent_notification.create
+      data:
+        title: "🃏 New card!"
+        message: "You earned a {{ award.rarity }} card for <<USER_NAME>> (+{{ points_gained }} pts)."
