@@ -46,6 +46,7 @@ card_rewards/
 ├── renderer/                # optional: regenerate art/cards with your own ComfyUI
 │   ├── batch_art_v2.py      #   art generation via ComfyUI API (env-configured)
 │   ├── render_card_v2.py    #   vintage gold-frame card renderer (v2 template)
+│   ├── watch_and_render_v2.py # persistent watcher: renders composites as art lands / renewals arrive
 │   ├── build_card.py        #   simple flat card renderer (v1)
 │   ├── make_manifest.py     #   rebuild deck.json from cards.csv + images
 │   └── requirements.txt     # Pillow, numpy (rendering only)

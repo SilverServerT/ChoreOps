@@ -398,8 +398,10 @@ def build(row, art_path, *, foil=False, rich=False, textured=False, style="herit
     pw, ph, cy = 220, 44, 348
     d.rounded_rectangle([W // 2 - pw // 2, cy - ph // 2, W // 2 + pw // 2, cy + ph // 2], ph // 2,
                         fill=GREEN, outline=GOLD, width=3)
-    gem(d, W // 2 - 58, cy, rarity)
-    d.text((W // 2 + 10, cy), cadence, font=fnt(29), fill=(255, 255, 255), anchor="mm")
+    cad_font = fnt(29)
+    tw = d.textlength(cadence, font=cad_font)
+    gem(d, W // 2 + 10 - tw / 2 - 20, cy, rarity)
+    d.text((W // 2 + 10, cy), cadence, font=cad_font, fill=(255, 255, 255), anchor="mm")
 
     # Art window, slightly more inset for breathing room; arched corners + drop shadow
     wx0, wy0, wx1, wy1 = 96, 420, W - 96, 1072
